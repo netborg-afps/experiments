@@ -42,6 +42,12 @@ public:
     }
 
 
+    uint64_t getLastResult() {
+        assert( !m_results.empty() );
+        return m_results.back();
+    }
+
+
     void reset(const char* benchName) {
 
         if (m_benchName != benchName) {

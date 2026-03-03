@@ -8,7 +8,7 @@ int main(int argc, char* argv[]) {
     if (argc > 1)
        benchName = argv[1];
 
-    for( int i=0; i<10; ++i )
+    for( int i=0; i<1; ++i )
         _001::run(benchName);
 
     _001::finish();

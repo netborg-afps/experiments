@@ -27,6 +27,12 @@ namespace _001 {
     static std::unique_ptr<std::latch> allThreadsStarted;
     static std::unique_ptr<std::latch> allThreadsFinished;
 
+    struct Counter {
+        alignas(64) uint64_t count = { 0 };
+    };
+
+    std::array< Counter, NUM_THREADS > counter;
+
 
     void threadLoop( int threadId ) {
 
@@ -46,6 +52,7 @@ namespace _001 {
             if (data[index] == threadId)
                 ++curIndex;
             else std::this_thread::yield();
+            ++counter[threadId].count;
         }
 
         numThreadsRunning--;
@@ -103,6 +110,15 @@ namespace _001 {
 
 
     void finish() {
+
+        uint64_t total = 0;
+        for (Counter& counter : counter)
+            total += counter.count;
+
+        uint64_t ns_per_context_switch = (benchmark.getLastResult() * 1000) / total;
+
+        std::cout << "nanoseconds per context switch " << ns_per_context_switch << std::endl;
+        std::cout << "has to be multiplied with number of cores" << std::endl;
 
         benchmark.writeResultStats();
 
